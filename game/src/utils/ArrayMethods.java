@@ -3,6 +3,12 @@ package utils;
 public class ArrayMethods {
     private ArrayMethods() {}
 
+    /**
+     * Contains per arrays de tipus String[].
+     * 
+     * @param arr → Array en el que buscar.
+     * @param searched → Element buscat.
+     */
     public static boolean stringContains(String[] arr, String searched) {
         if (arr == null || arr.length == 0) {
             return false;

@@ -1,0 +1,114 @@
+package utils.game;
+
+import utils.ui.Prettier;
+
+public class Board {
+    private Board() {
+    }
+
+    // * Regles
+    public static final int VICTORY_CELL = 63;
+
+    // * Informació dels jugadors
+    private static String[] playerNames;
+    private static int[] positions;
+    private static int[] generalSkips;
+    private static int[] wellSkips;
+    private static String[] reasonOfSkip;
+
+    /**
+     * Carrega les dades dels jugadors.
+     * 
+     * @param playerNamesInput → Noms dels jugadors.
+     * @param positionsInput → Posicions dels jugadors.
+     * @param generalSkipsInput → Torns d'skip genèrics dels jugadors.
+     * @param wellSkipsInput → Torns d'skip de pou dels jugadors.
+     */
+    public static void loadData(String[] playerNamesInput, int[] positionsInput, int[] generalSkipsInput, int[] wellSkipsInput, String[] reasonOfSkipInput) {
+        playerNames = playerNamesInput;
+        positions = positionsInput;
+        generalSkips = generalSkipsInput;
+        wellSkips = wellSkipsInput;
+        reasonOfSkip = reasonOfSkipInput;
+    }
+
+    /**
+     * Juga el torn del jugador per l'índex.
+     * 
+     * @param playerIdx → Índex del jugador.
+     * @param turns → Torn actual.
+     */
+    public static void play(int playerIdx, int turns) {
+        showPlayerInfo(playerIdx, Prettier.getPlayerColor(playerIdx));
+        
+        // * Calcular skips
+        int generalSkip = generalSkips[playerIdx];
+        int wellSkip = wellSkips[playerIdx];
+        int skips = generalSkip + wellSkip;
+
+        // * Ometre torn
+        if (skips > 0) {
+            generalSkips[playerIdx] = rest(generalSkip);
+            wellSkips[playerIdx] = rest(wellSkip);
+            System.out.printf("%s ha perdut el torn per %s", Prettier.getPlayerColor(playerIdx), reasonOfSkip[playerIdx]);
+            return;
+        }
+
+        // * Jugar torn
+        int cel = positions[playerIdx];
+        int moves = 1;
+
+        do {
+            DiceAndMovements.pressToRoll();
+
+            positions[playerIdx] = updatePosition(cel, turns, playerNames.length);
+            moves--;
+        } while (moves > 0);
+    }
+
+    private static void showPlayerInfo(int idx, String name) {
+        String i = Prettier.getPlayerFormat(idx, "" + (idx + 1) + ".");
+        System.out.printf("%s Torn de %s:%n%n", i, name);
+    }
+
+    /** Tira el dau i actualitza la posició del jugador. */
+    private static int updatePosition(int cel, int turns, int numberOfPlayer) {
+        int n1 = DiceAndMovements.roll();
+        System.out.printf("Primer dau: %d.%n", n1);
+
+        int n2 = 0;
+        if (cel < 60) {
+            n2 = DiceAndMovements.roll();
+            System.out.printf("Segon dau: %d.%n", n2);
+        }
+
+        int sum = n1 + n2;
+
+        // * Tir impulsat inicial.
+        if (turns < numberOfPlayer && sum == 9) {
+            if (n1 == 3 || n1 == 6) {
+                return 26;
+            }
+
+            if (n1 == 4 || n1 == 5) {
+                return 53;
+            }
+        }
+
+        // * Corregir valor dels daus.
+        cel += sum;
+        if (cel > VICTORY_CELL) {
+            cel += (VICTORY_CELL - cel);
+        }
+        
+        return cel;
+    }
+
+    private static int rest(int input) {
+        if (input > 0) {
+            input--;
+        }
+
+        return input;
+    }
+}
