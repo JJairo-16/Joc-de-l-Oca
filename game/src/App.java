@@ -1,6 +1,7 @@
 import utils.Getter;
 import utils.ui.Cleaner;
 import utils.ui.Prettier;
+
 import utils.game.Board;
 
 public class App {
@@ -78,8 +79,7 @@ public class App {
         do {
             // ! Cicle de jugadors
             for (int i = 0; i < numberOfPlayers; i++) {
-                Board.play(i, turns); // ? Jugar torn
-                System.out.println();
+                boolean updateInEnd = Board.play(i, turns); // ? Jugar torn
 
                 turns++;
 
@@ -91,13 +91,16 @@ public class App {
                 }
 
                 // * Mostrar resultats del cicle
-                System.out.printf("Casella en la que està %s: %d%n%n", Prettier.getPlayerColor(i), positions[i]);
+                if (updateInEnd) {
+                    System.out.printf("Casella en la que està %s: %d%n%n", Prettier.getPlayerColor(i), positions[i]);
+                }
+
                 Getter.pause();
                 Cleaner.clear();
             }
         } while (!winner);
 
         Cleaner.clear();
-        System.out.printf("HA GUANYAT %s !!", howWins);
+        System.out.printf("HA GUANYAT %s!!", howWins);
     }
 }

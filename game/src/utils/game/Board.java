@@ -1,5 +1,6 @@
 package utils.game;
 
+import static utils.ui.Ansi.*;
 import utils.ui.Prettier;
 
 public class Board {
@@ -8,6 +9,7 @@ public class Board {
 
     // * Regles
     public static final int VICTORY_CELL = 63;
+    private static final String INITIAL_JUMP_MSG = "De dau a dau i tir perquè m'ha tocat.";
 
     // * Informació dels jugadors
     private static String[] playerNames;
@@ -19,28 +21,32 @@ public class Board {
     /**
      * Carrega les dades dels jugadors.
      * 
-     * @param playerNamesInput → Noms dels jugadors.
-     * @param positionsInput → Posicions dels jugadors.
+     * @param playerNamesInput  → Noms dels jugadors.
+     * @param positionsInput    → Posicions dels jugadors.
      * @param generalSkipsInput → Torns d'skip genèrics dels jugadors.
-     * @param wellSkipsInput → Torns d'skip de pou dels jugadors.
+     * @param wellSkipsInput    → Torns d'skip de pou dels jugadors.
      */
-    public static void loadData(String[] playerNamesInput, int[] positionsInput, int[] generalSkipsInput, int[] wellSkipsInput, String[] reasonOfSkipInput) {
+    public static void loadData(String[] playerNamesInput, int[] positionsInput, int[] generalSkipsInput,
+            int[] wellSkipsInput, String[] reasonOfSkipInput) {
         playerNames = playerNamesInput;
         positions = positionsInput;
         generalSkips = generalSkipsInput;
         wellSkips = wellSkipsInput;
         reasonOfSkip = reasonOfSkipInput;
+
+        SpecialCelsExecuter.loadData(positionsInput, generalSkipsInput, wellSkipsInput, reasonOfSkipInput);
     }
 
     /**
      * Juga el torn del jugador per l'índex.
      * 
      * @param playerIdx → Índex del jugador.
-     * @param turns → Torn actual.
+     * @param turns     → Torn actual.
      */
-    public static void play(int playerIdx, int turns) {
+    public static boolean play(int playerIdx, int turns) {
+        boolean updateInEnd = true;
         showPlayerInfo(playerIdx, Prettier.getPlayerColor(playerIdx));
-        
+
         // * Calcular skips
         int generalSkip = generalSkips[playerIdx];
         int wellSkip = wellSkips[playerIdx];
@@ -50,20 +56,41 @@ public class Board {
         if (skips > 0) {
             generalSkips[playerIdx] = rest(generalSkip);
             wellSkips[playerIdx] = rest(wellSkip);
-            System.out.printf("%s ha perdut el torn per %s", Prettier.getPlayerColor(playerIdx), reasonOfSkip[playerIdx]);
-            return;
+
+            String skipText = (skips > 1) ? "s" : "";
+
+            System.out.printf(
+                    "%s ha perdut el torn per %s (%s%s%s)",
+                    Prettier.getPlayerColor(playerIdx),
+                    reasonOfSkip[playerIdx],
+                    ORANGE,
+                    skips + " torn" + skipText + " restant" + skipText,
+                    RESET);
+            return true;
         }
 
         // * Jugar torn
-        int cel = positions[playerIdx];
         int moves = 1;
 
         do {
             DiceAndMovements.pressToRoll();
+            int cel = positions[playerIdx];
 
             positions[playerIdx] = updatePosition(cel, turns, playerNames.length);
+            updateInEnd = SpecialCelsExecuter.executeSpecialCel(playerIdx);
+            moves += SpecialCelsExecuter.getExtraMoves(playerIdx);
             moves--;
+
+            if (positions[playerIdx] == VICTORY_CELL) {
+                break;
+            }
+
+            if (moves > 0) {
+                System.out.println();
+            }
         } while (moves > 0);
+
+        return updateInEnd;
     }
 
     private static void showPlayerInfo(int idx, String name) {
@@ -87,10 +114,12 @@ public class Board {
         // * Tir impulsat inicial.
         if (turns < numberOfPlayer && sum == 9) {
             if (n1 == 3 || n1 == 6) {
+                Prettier.mecaWrite(INITIAL_JUMP_MSG);
                 return 26;
             }
 
             if (n1 == 4 || n1 == 5) {
+                Prettier.mecaWrite(INITIAL_JUMP_MSG);
                 return 53;
             }
         }
@@ -100,7 +129,7 @@ public class Board {
         if (cel > VICTORY_CELL) {
             cel += (VICTORY_CELL - cel);
         }
-        
+
         return cel;
     }
 

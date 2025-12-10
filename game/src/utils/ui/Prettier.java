@@ -3,7 +3,8 @@ package utils.ui;
 import static utils.ui.Ansi.*;
 
 public class Prettier {
-    private Prettier() {}
+    private Prettier() {
+    }
 
     private static final String INFO_ICO = CYAN + BOLD + "[i]" + RESET;
     private static final String WARN_ICO = ORANGE + BOLD + "[WARN]" + RESET;
@@ -30,10 +31,10 @@ public class Prettier {
     // * Plantilla dels jugadors
     private static String[] playerNames;
     private static String[] playersColors = new String[] {
-        BOLD + GREEN + "%s" + RESET,
-        BOLD + RED + "%s" + RESET,
-        BOLD + YELLOW + "%s" + RESET,
-        BOLD + CYAN + "%s" + RESET
+            BOLD + GREEN + "%s" + RESET,
+            BOLD + RED + "%s" + RESET,
+            BOLD + YELLOW + "%s" + RESET,
+            BOLD + CYAN + "%s" + RESET
     };
 
     /** Carrega els jugadors. */
@@ -51,4 +52,61 @@ public class Prettier {
     }
 
     // #endregion
+
+    public static void mecaWrite(String input, int timeSleep) {
+        if (input == null) {
+            return;
+        }
+
+        int i = 0;
+        do {
+
+            char ch = input.charAt(i);
+
+            if (ch == '\n' || ch == '\r') {
+                System.out.print(ch);
+                i++;
+                continue;
+            }
+
+            // * Detectar inici d'un codi ANSI
+            if (ch == '\u001B' && i + 1 < input.length() && input.charAt(i + 1) == '[') {
+                StringBuilder ansi = new StringBuilder();
+                ansi.append(ch); // ? ESC
+                ansi.append(input.charAt(i + 1)); // ? [
+
+                i += 2;
+
+                // * Llegir fins el final de l'ANSI
+                while (i < input.length()) {
+                    char c = input.charAt(i);
+                    ansi.append(c);
+                    if (Character.isLetter(c)) {
+                        i++;
+                        break;
+                    }
+                    i++;
+                }
+
+                // * Escriure el codi ANSI sense retard
+                System.out.print(ansi.toString());
+                continue;
+            }
+
+            // * Escriure caràcter normal amb animació
+            System.out.print(ch);
+            i++;
+
+            try {
+                Thread.sleep(timeSleep);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        } while (i < input.length());
+    }
+
+    public static void mecaWrite(String input) {
+        mecaWrite(input, 40);
+    }
+
 }
