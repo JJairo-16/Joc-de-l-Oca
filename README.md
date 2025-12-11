@@ -1,14 +1,17 @@
 # Joc de l'oca - [Jairo Linares](https://github.com/JJairo-16)
 
+**Versió amb estil CSS (local):**  
+[README complet amb estils](./README.LOCAL.md)
+
 ---
 
 ## Què és?
 
 Aquest programa és una implementació digital del clàssic *Joc de l’Oca*.  
-Permet jugar d’una manera interactiva, reproduint el recorregut tradicional del tauler i les seves caselles especials.  
+Permet jugar de manera interactiva, reproduint el recorregut tradicional del tauler i les seves caselles especials.
 
-El sistema utilitza tirades de dau per determinar els moviments i aplicar els efectes propis de cada casella.  
-L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mecàniques del joc original.
+El sistema utilitza tirades de dau per determinar moviments i aplicar els efectes propis de cada casella.  
+L’objectiu és oferir una experiència senzilla, intuïtiva i fidel al joc original.
 
 ---
 
@@ -16,24 +19,22 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mec�
 
 <ol>
   <li>
-    <div>Configuració de la partida</div>
-    <div>
-        El programa demanarà la quantitat de jugadors que jugaran i els noms d'aquests.
-    </div>
+    <div><strong>Configuració de la partida</strong></div>
+    <div>El programa demanarà la quantitat de jugadors i els seus noms.</div>
   </li>
 
-  <li>
-    <div>Jugar cada torn</div>
-    <div>
-        Cada jugador ha de prémer per tirar el o els daus. A continuació, es dirigirà automàticament a la cel·la corresponent -amb els seus efectes-.
-    </div>
-  </li>
+  <br>
 
   <li>
-    <div>Finalització i condicions de victòria</div>
-    <div>
-        El jugador que aconsegueixi arribar primer a la cel·la 63, després de superar cada repte i cel·la especial, guanyarà la partida.
-    </div>
+    <div><strong>Desenvolupament</strong></div>
+    <div>Cada jugador tira el o els daus. El programa el mou automàticament a la cel·la corresponent i n'aplica els efectes.</div>
+  </li>
+
+  <br>
+
+  <li>
+    <div><strong>Condicions de victòria</strong></div>
+    <div>Guanya el primer jugador que arriba exactament a la cel·la 63.</div>
   </li>
 </ol>
 
@@ -45,32 +46,28 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mec�
 
 <ul>
   <li>
-    <div>Primer tir</div>
-    <div>
-        En el primer tir, si es treu alguna de les següents parelles, es saltarà a la cel·la corresponent:
-    </div>
+    <div><strong>Primer tir</strong></div>
+    <div>Si en el primer tir apareix una de les parelles següents, s'aplica un salt especial:</div><br>
 
-<div>
+| Tir   | Destí     |
+| ----- | --------- |
+| 3 i 6 | Cel·la 26 |
+| 4 i 5 | Cel·la 53 |
 
-| 3 i 6               | 4 i 5               |
-| ------------------- | ------------------- |
-| Salt a la cel·la 26 | Salt a la cel·la 53 |
-
-</div>
   </li>
 
-  <li>
-    <div>Tir d'un dau</div>
-    <div>
-        A partir de la casella 60, s'utilitzarà únicament un dau.
-    </div>
-  </li>
+  <br>
 
   <li>
-    <div>Tir més enllà de la victòria</div>
-    <div>
-        En cas que, al tirar els daus, la posició quedi més enllà de la cel·la de victòria, es tornarà enrere les posicions sobrants.
-    </div>
+    <div><strong>Tir d'un dau</strong></div>
+    <div>A partir de la cel·la 60 només s'utilitza un dau.</div>
+  </li>
+
+  <br>
+
+  <li>
+    <div><strong>Rebot final</strong></div>
+    <div>Si un tir supera la cel·la 63, el jugador retrocedeix les posicions sobrants.</div>
   </li>
 </ul>
 
@@ -78,50 +75,79 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mec�
 
 <ul>
 <li>
-    <div>Jardí de l’Oca</div>
-    <div>
-        El Jardí de l’Oca representa la meta final del recorregut. Quan un jugador hi arriba exactament, després de superar totes les caselles i obstacles del tauler, és declarat guanyador de la partida.
-    </div>
-    <div>
-        <strong>Cel·la de posada:</strong> 63
-    </div>
+    <div><strong>Jardí de l’Oca</strong></div>
+    <div>Representa la meta final. Arribar-hi exactament determina el guanyador.</div>
+    <div><strong>Cel·la:</strong> 63</div>
 </li>
 
-  <li>
-    <div>Oca</div>
-    <div>
-        De l'oca a l'oca i es torna a tirar. Quan un jugador cau en una oca, avança fins a la següent oca i fa un nou tir. Si no hi ha cap oca posterior, salta directament a la cel·la de victòria.
-    </div>
-    <div>
-        <strong>Cel·les d'oca:</strong> 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59
-    </div>
-  </li>
+<br>
 
-  <li>
-    <div>Pont</div>
-    <div>
-        Quan un jugador cau en un pont, es mou automàticament fins a l'altre pont i torna a tirar.
-    </div>
-    <div>
-        <strong>Cel·les de pont:</strong> 6 i 12
-    </div>
-  </li>
+<li>
+    <div><strong>Oca</strong></div>
+    <div>De l'oca a l'oca. El jugador salta a la següent oca i torna a tirar. Si no n'hi ha més, salta directament a la cel·la de victòria.</div>
+    <div><strong>Cel·les:</strong> 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59</div>
+</li>
 
-  <li>
-    <div>Fonda</div>
-    <div>
-        En aquesta cel·la el jugador es cau i perd un torn abans de poder tornar a jugar.
-    </div>
-    <div>
-        <strong>Cel·la de posada:</strong> 19
-    </div>
-  </li>
+<br>
+
+<li>
+    <div><strong>Pont</strong></div>
+    <div>El jugador es mou automàticament fins a l'altre pont i torna a tirar.</div>
+    <div><strong>Cel·les:</strong> 6 i 12</div>
+</li>
+
+<br>
+
+<li>
+    <div><strong>Fonda</strong></div>
+    <div>El jugador perd un torn.</div>
+    <div><strong>Cel·la:</strong> 19</div>
+</li>
+
+<br>
+
+<li>
+    <div><strong>Pou</strong></div>
+    <div>El jugador perd dos torns.</div>
+    <div><strong>Cel·la:</strong> 31</div>
+</li>
+
+<br>
+
+<li>
+  <div><Strong>Laberint</Strong></div>
+  <div>El jugador queda desorientat dins el laberint i ha de retrocedir fins a la cel·la 39.</div>
+  <div><strong>Cel·la de laberint:</strong> 42</div>
+</li>
+
+<br>
+
+<li>
+  <div><Strong>La Presó</strong></div>
+  <div>Quan un jugador cau a la presó, queda immobilitzat i no pot continuar avançant fins que hagi complert tres torns sense jugar.</div>
+  <div><strong>Cel·la de la presó:</strong> 52</div>
+</li>
+
+<br>
+
+<li>
+  <div><Strong>La mort</strong></div>
+  <div>Aquesta casella representa el pitjor destí possible durant el recorregut. El jugador ha de començar de nou, com si tot el camí recorregut fins ara s’esvaís completament.</div>
+  <div><strong>Cel·la de la mort:</strong> 58</div>
+</li>
 </ul>
+
+---
+
+## Versions del projecte
+
+| Versió                                                         | Entrega    | Anotació                                                                      |
+| -------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------- |
+| [v1.0](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.0) |            | Funcionalitat de la lògica principal del joc i de 3 de les cel·les especials. |
+| [v1.1](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.1) | Parcial 01 | Funcionalitat de la lògica principal del joc i totes les cel·les especials.   |
 
 ---
 
 ## Llicència
 
 Aquest programa està baix la llicencia [MIT](LICENSE).
-
-###### <small>[README LOCAL](README.LOCAL.md)</small>

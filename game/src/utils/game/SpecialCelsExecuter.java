@@ -55,26 +55,72 @@ public class SpecialCelsExecuter {
     private static final String INN_REASON = "s'ha caigut en la fonda";
 
     private static final String INN_NAME = BOLD + RED + "Fonda" + RESET;
-    private static final String INN_MSG = "%s es queda " + INN_SKIP_SIZE + " torn sense tirar.\n";
+    private static final String INN_MSG = "%s es queda " + INN_SKIP_SIZE + " torn sense tirar.%n";
+
+    // * Pou
+    private static int[] wellCels = { 31 };
+
+    private static final int WELL_SKIP_SIZE = 2;
+    private static final String WELL_REASON = "s'ha caigut al pou";
+
+    private static final String WELL_NAME = BOLD + RED + "Pou" + RESET;
+    private static final String WELL_MSG = "%s es queda " + WELL_SKIP_SIZE + " torns sense tirar.%n";
+
+    // * Laberint
+    private static int[] mazeCels = new int[] { 42 };
+
+    private static final int MAZE_RETURN_CEL = 39;
+
+    private static final String MAZE_NAME = BOLD + ORANGE + "Laberint" + RESET;
+    private static final String MAZE_MSG = "%s s'ha perdut i ha acabat en la cel·la" + MAZE_RETURN_CEL + ".%n";
+
+    // * Presó
+    private static int[] prisonCels = new int[] { 52 };
+
+    private static final int PRISON_SKIP_SIZE = 3;
+    private static final String PRISON_REASON = "ha sigut arrestat per error, " + PRISON_SKIP_SIZE + " torns sense tirar.%n";
+
+    private static final String PRISON_NAME = BOLD + RED + "La presó" + RESET;
+    private static final String PRISON_MSG = "%s es queda " + PRISON_SKIP_SIZE + " torns sense tirar.%n";
+    
+    // * Mort
+    private static int[] deathCels = new int[] { 58 };
+
+    private static final int DEATH_RETURN_CEL = 39;
+
+    private static final String DEATH_NAME = BOLD + ORANGE + "La mort" + RESET;
+    private static final String DEATH_MSG = "%s ha mort; tindrà de tornar a començar. :(%n";
 
     // * General
-    private static int[] extraMoves = new int[] {
-        0, // ? Cel·la normal
-        GOOSE_EXTRA_MOVES,
-        BRIDGE_EXTRA_MOVES,
-        0 // ? Fonda
-    };
-
     private static int[][] celTypes = new int[][] {
-        gooseCels,
-        bridgeCels,
-        innCels
+            gooseCels,
+            bridgeCels,
+            innCels,
+            wellCels,
+            mazeCels,
+            prisonCels,
+            deathCels
     };
 
     private static String[] celNames = new String[] {
-        GOOSE_NAME,
-        BRIDGE_NAME,
-        INN_NAME
+            GOOSE_NAME,
+            BRIDGE_NAME,
+            INN_NAME,
+            WELL_NAME,
+            MAZE_NAME,
+            PRISON_NAME,
+            DEATH_NAME
+    };
+
+    private static int[] extraMoves = new int[] {
+            0, // ? Cel·la normal
+            GOOSE_EXTRA_MOVES,
+            BRIDGE_EXTRA_MOVES,
+            0, // ? Fonda
+            0, // ? Pou
+            0, // ? Laberint
+            0, // ? Presó
+            0 // ? Mort
     };
 
     // #endregion
@@ -101,6 +147,26 @@ public class SpecialCelsExecuter {
 
             case 3:
                 executeInnCel(playerIdx);
+                update = false;
+                break;
+
+            case 4:
+                executeWellCel(playerIdx);
+                update = false;
+                break;
+
+            case 5:
+                executeMazeCel(playerIdx);
+                update = false;
+                break;
+            
+            case 6:
+                executePrisonCel(playerIdx);
+                update = false;
+                break;
+            
+            case 7:
+                executeDeathCel(playerIdx);
                 update = false;
                 break;
 
@@ -192,7 +258,7 @@ public class SpecialCelsExecuter {
     private static void executeInnCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (intContains(bridgeCels, pos)) {
+        if (!intContains(innCels, pos)) {
             return;
         }
 
@@ -200,6 +266,74 @@ public class SpecialCelsExecuter {
         reasonOfSkip[playerIdx] = INN_REASON;
 
         System.out.printf(INN_MSG, Prettier.getPlayerColor(playerIdx));
+    }
+
+    // * Pou
+    /** Executa la lògica de del pou. */
+    private static void executeWellCel(int playerIdx) {
+        int pos = positions[playerIdx];
+
+        if (!intContains(wellCels, pos)) {
+            return;
+        }
+
+        cleanWell();
+        wellSkips[playerIdx] = WELL_SKIP_SIZE;
+        reasonOfSkip[playerIdx] = WELL_REASON;
+
+        System.out.printf(WELL_MSG, Prettier.getPlayerColor(playerIdx));
+    }
+
+    private static void cleanWell() {
+        for (int i = 0; i < wellSkips.length; i++) {
+            if (wellSkips[i] > 0) {
+                wellSkips[i] = 0;
+                reasonOfSkip[i] = "";
+            }
+        }
+    }
+
+    // * Laberint
+    /** Executa la lògica del laberint. */
+    private static void executeMazeCel(int playerIdx) {
+        int pos = positions[playerIdx];
+
+        if (!intContains(mazeCels, pos)) {
+            return;
+        }
+
+        positions[playerIdx] = MAZE_RETURN_CEL;
+
+        System.out.printf(MAZE_MSG, Prettier.getPlayerColor(playerIdx));
+    }
+
+    // * Presó
+    /** Executa la lògica de la presó. */
+    private static void executePrisonCel(int playerIdx) {
+        int pos = positions[playerIdx];
+
+        if (!intContains(prisonCels, pos)) {
+            return;
+        }
+
+        generalSkips[playerIdx] = PRISON_SKIP_SIZE;
+        reasonOfSkip[playerIdx] = PRISON_REASON;
+
+        System.out.printf(PRISON_MSG, Prettier.getPlayerColor(playerIdx));
+    }
+
+    // * Mort
+    /** Executa la lògica de la mort. */
+    private static void executeDeathCel(int playerIdx) {
+        int pos = positions[playerIdx];
+
+        if (!intContains(deathCels, pos)) {
+            return;
+        }
+
+        positions[playerIdx] = DEATH_RETURN_CEL;
+
+        System.out.printf(DEATH_MSG, Prettier.getPlayerColor(playerIdx));
     }
 
     // #endregion

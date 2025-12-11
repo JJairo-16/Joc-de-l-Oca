@@ -226,7 +226,7 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mec�
         El Jardí de l’Oca representa la meta final del recorregut. Quan un jugador hi arriba exactament, després de superar totes les caselles i obstacles del tauler, és declarat guanyador de la partida.
     </div>
     <div class="cell-meta">
-        <strong>Cel·la de posada:</strong> 63
+        <strong>Cel·la de victòria:</strong> 63
     </div>
 </li>
 
@@ -256,10 +256,59 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel a les mec�
         En aquesta cel·la el jugador es cau i perd un torn abans de poder tornar a jugar.
     </div>
     <div class="cell-meta">
-        <strong>Cel·la de posada:</strong> 19
+        <strong>Cel·la de fonda:</strong> 19
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="cell-type cell-type-turnloss">Pou</div>
+    <div class="step-subtitle">
+        En aquesta cel·la el jugador es cau i perd dos torns abans de poder tornar a jugar.
+    </div>
+    <div class="cell-meta">
+        <strong>Cel·la de pou:</strong> 31
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="cell-type cell-type-back">Laberint</div>
+    <div class="step-subtitle">
+        El jugador queda desorientat dins el laberint i ha de retrocedir fins a la cel·la 39.
+    </div>
+    <div class="cell-meta">
+        <strong>Cel·la de laberint:</strong> 42
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="cell-type cell-type-turnloss">La Presó</div>
+    <div class="step-subtitle">
+        Quan un jugador cau a la presó, queda immobilitzat i no pot continuar avançant fins que hagi complert tres torns sense jugar.
+    </div>
+    <div class="cell-meta">
+        <strong>Cel·la de la presó:</strong> 52
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="cell-type cell-type-back">La mort</div>
+    <div class="step-subtitle">
+        Aquesta casella representa el pitjor destí possible durant el recorregut. El jugador ha de començar de nou, com si tot el camí recorregut fins ara s’esvaís completament.
+    </div>
+    <div class="cell-meta">
+        <strong>Cel·la de la mort:</strong> 58
     </div>
   </li>
 </ul>
+
+---
+
+## Versions del projecte
+
+| Versió                                                         | Entrega                                      | Anotació                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
+| [v1.0](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.0) | <span style="color: gray;">----------</span> | Funcionalitat de la lògica principal del joc i de 3 de les cel·les especials. |
+| [v1.1](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.1) | Parcial 01                                   | Funcionalitat de la lògica principal del joc i les cel·les especials.         |
 
 ---
 
