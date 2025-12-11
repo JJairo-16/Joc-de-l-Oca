@@ -3,6 +3,7 @@ import utils.ui.Cleaner;
 import utils.ui.Prettier;
 
 import utils.game.Board;
+import static utils.game.DiceAndMovements.getFirstPlayer;
 
 public class App {
     public static void main(String[] args) {
@@ -59,45 +60,53 @@ public class App {
         for (int i = 0; i < numberOfPlayers; i++) {
             playerNames[i] = Getter.getPlayerName(MIN_PLAYER_NAME_LEN, MAX_PLAYER_NAME_LEN, i + 1, playerNames);
         }
+        Prettier.loadPlayers(playerNames);
+
+        // * Obtenir ordre
+        Cleaner.clear();
+        Prettier.printTitle("SELECCIÓ D'ORDRE");
+        int firstPlayer = getFirstPlayer(numberOfPlayers);
+
+        System.out.printf("Comença %s.%n", Prettier.getPlayerColor(firstPlayer));
+        Getter.pause();
 
         // * Iniciar joc
         Cleaner.clear();
-        gameLoop();
+        gameLoop(firstPlayer);
     }
 
-    private void gameLoop() {
+    private void gameLoop(int howStartIdx) {
         // * Carregar dades
         boolean winner = false;
         int turns = 0;
         String howWins = "";
 
         // Carregar informació dels jugadors
-        Board.loadData(playerNames, positions, generalSkips, wellSkips, reasonOfSkip);
-        Prettier.loadPlayers(playerNames);
+        Board.loadData(playerNames, positions, generalSkips, wellSkips, reasonOfSkip, howStartIdx);
 
         // ! Cicle del joc
+        int playerTurn = howStartIdx;
         do {
-            // ! Cicle de jugadors
-            for (int i = 0; i < numberOfPlayers; i++) {
-                boolean updateInEnd = Board.play(i, turns); // ? Jugar torn
+            boolean updateInEnd = Board.play(playerTurn, turns); // ? Jugar torn
+            turns++;
 
-                turns++;
-
-                // * Finalitzar en cas de guanyador
-                winner = positions[i] == VICTORY_CELL;
-                if (winner) {
-                    howWins = Prettier.getPlayerColor(i);
-                    break;
-                }
-
-                // * Mostrar resultats del cicle
-                if (updateInEnd) {
-                    System.out.printf("Casella en la que està %s: %d%n%n", Prettier.getPlayerColor(i), positions[i]);
-                }
-
-                Getter.pause();
-                Cleaner.clear();
+            // * Finalitzar en cas de guanyador
+            winner = positions[playerTurn] == VICTORY_CELL;
+            if (winner) {
+                howWins = Prettier.getPlayerColor(playerTurn);
+                continue;
             }
+
+            // * Mostrar resultats del cicle
+            if (updateInEnd) {
+                System.out.printf("Casella en la que està %s: %d%n%n", Prettier.getPlayerColor(playerTurn),
+                        positions[playerTurn]);
+            }
+
+            playerTurn = (playerTurn + 1) % numberOfPlayers; // ? Passa torn dins el cicle
+
+            Getter.pause();
+            Cleaner.clear();
         } while (!winner);
 
         Cleaner.clear();

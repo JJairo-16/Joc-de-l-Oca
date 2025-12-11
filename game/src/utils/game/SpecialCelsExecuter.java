@@ -1,8 +1,8 @@
 package utils.game;
 
+import static utils.game.SpecialCelsProperties.*;
 import static utils.ArrayMethods.*;
 
-import static utils.ui.Ansi.*;
 import utils.ui.Prettier;
 
 public class SpecialCelsExecuter {
@@ -31,100 +31,6 @@ public class SpecialCelsExecuter {
         reasonOfSkip = reasonOfSkipInput;
     }
 
-    // #region Cel·les
-    // * Oca
-    private static int[] gooseCels = new int[] { 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 63 };
-
-    private static final int GOOSE_EXTRA_MOVES = 1;
-
-    private static final String GOOSE_NAME = BOLD + CYAN + "OCA!!" + RESET;
-    private static final String GOOSE_MSG = "D'oca a oca i tir perquè em toca.\n";
-
-    // * Pont
-    private static int[] bridgeCels = new int[] { 6, 12 };
-
-    private static final int BRIDGE_EXTRA_MOVES = 1;
-
-    private static final String BRIDGE_NAME = BOLD + BLUE + "Pont" + RESET;
-    private static final String BRIDGE_MSG = "De pont a pont i tir perquè em porta el corrent.\n";
-
-    // * Fonda
-    private static int[] innCels = { 19 };
-
-    private static final int INN_SKIP_SIZE = 1;
-    private static final String INN_REASON = "s'ha caigut en la fonda";
-
-    private static final String INN_NAME = BOLD + RED + "Fonda" + RESET;
-    private static final String INN_MSG = "%s es queda " + INN_SKIP_SIZE + " torn sense tirar.%n";
-
-    // * Pou
-    private static int[] wellCels = { 31 };
-
-    private static final int WELL_SKIP_SIZE = 2;
-    private static final String WELL_REASON = "s'ha caigut al pou";
-
-    private static final String WELL_NAME = BOLD + RED + "Pou" + RESET;
-    private static final String WELL_MSG = "%s es queda " + WELL_SKIP_SIZE + " torns sense tirar.%n";
-
-    // * Laberint
-    private static int[] mazeCels = new int[] { 42 };
-
-    private static final int MAZE_RETURN_CEL = 39;
-
-    private static final String MAZE_NAME = BOLD + ORANGE + "Laberint" + RESET;
-    private static final String MAZE_MSG = "%s s'ha perdut i ha acabat en la cel·la" + MAZE_RETURN_CEL + ".%n";
-
-    // * Presó
-    private static int[] prisonCels = new int[] { 52 };
-
-    private static final int PRISON_SKIP_SIZE = 3;
-    private static final String PRISON_REASON = "ha sigut arrestat per error, " + PRISON_SKIP_SIZE + " torns sense tirar.%n";
-
-    private static final String PRISON_NAME = BOLD + RED + "La presó" + RESET;
-    private static final String PRISON_MSG = "%s es queda " + PRISON_SKIP_SIZE + " torns sense tirar.%n";
-    
-    // * Mort
-    private static int[] deathCels = new int[] { 58 };
-
-    private static final int DEATH_RETURN_CEL = 39;
-
-    private static final String DEATH_NAME = BOLD + ORANGE + "La mort" + RESET;
-    private static final String DEATH_MSG = "%s ha mort; tindrà de tornar a començar. :(%n";
-
-    // * General
-    private static int[][] celTypes = new int[][] {
-            gooseCels,
-            bridgeCels,
-            innCels,
-            wellCels,
-            mazeCels,
-            prisonCels,
-            deathCels
-    };
-
-    private static String[] celNames = new String[] {
-            GOOSE_NAME,
-            BRIDGE_NAME,
-            INN_NAME,
-            WELL_NAME,
-            MAZE_NAME,
-            PRISON_NAME,
-            DEATH_NAME
-    };
-
-    private static int[] extraMoves = new int[] {
-            0, // ? Cel·la normal
-            GOOSE_EXTRA_MOVES,
-            BRIDGE_EXTRA_MOVES,
-            0, // ? Fonda
-            0, // ? Pou
-            0, // ? Laberint
-            0, // ? Presó
-            0 // ? Mort
-    };
-
-    // #endregion
-
     /** Executa la casella especial. */
     public static boolean executeSpecialCel(int playerIdx) {
         int cel = positions[playerIdx];
@@ -133,7 +39,7 @@ public class SpecialCelsExecuter {
 
         boolean update = true;
         if (type > 0) {
-            specialMsg(cel, celNames[type - 1]);
+            specialMsg(cel, CEL_NAMES[type - 1]);
         }
 
         switch (type) {
@@ -183,12 +89,11 @@ public class SpecialCelsExecuter {
         int cel = positions[playerIdx];
         int type = getSpecialCelType(cel);
 
-        if (type < 0 || type >= extraMoves.length) {
+        if (type < 0 || type >= EXTRA_MOVES.length) {
             return 0;
         }
 
-        return extraMoves[type];
-
+        return EXTRA_MOVES[type];
     }
 
     /**
@@ -209,29 +114,18 @@ public class SpecialCelsExecuter {
         System.out.println();
     }
 
-    /** Obtenir el tipus de cel·la. */
-    private static int getSpecialCelType(int cel) {
-        for (int i = 0; i < celTypes.length; i++) {
-            if (intContains(celTypes[i], cel)) {
-                return i + 1;
-            }
-        }
-
-        return 0;
-    }
-
     // #region Lògica de les cel·les especials
     // * Oca
     /** Executa la lògica de la oca. */
     private static void executeGooseCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        int idx = getIntIdx(gooseCels, pos);
-        if (idx < 0 || idx == gooseCels.length - 1) {
+        int idx = getIntIdx(GOOSE_CELS, pos);
+        if (idx < 0 || idx == GOOSE_CELS.length - 1) {
             return;
         }
 
-        pos = gooseCels[idx + 1];
+        pos = GOOSE_CELS[idx + 1];
 
         Prettier.mecaWrite(GOOSE_MSG);
         positions[playerIdx] = pos;
@@ -242,12 +136,12 @@ public class SpecialCelsExecuter {
     private static void executeBridgeCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        int idx = getIntIdx(bridgeCels, pos);
+        int idx = getIntIdx(BRIDGE_CELS, pos);
         if (idx < 0) {
             return;
         }
 
-        pos = bridgeCels[1 - idx];
+        pos = BRIDGE_CELS[1 - idx];
 
         Prettier.mecaWrite(BRIDGE_MSG);
         positions[playerIdx] = pos;
@@ -258,7 +152,7 @@ public class SpecialCelsExecuter {
     private static void executeInnCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (!intContains(innCels, pos)) {
+        if (!intContains(INN_CELS, pos)) {
             return;
         }
 
@@ -273,7 +167,7 @@ public class SpecialCelsExecuter {
     private static void executeWellCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (!intContains(wellCels, pos)) {
+        if (!intContains(WELL_CELS, pos)) {
             return;
         }
 
@@ -298,7 +192,7 @@ public class SpecialCelsExecuter {
     private static void executeMazeCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (!intContains(mazeCels, pos)) {
+        if (!intContains(MAZE_CELS, pos)) {
             return;
         }
 
@@ -312,7 +206,7 @@ public class SpecialCelsExecuter {
     private static void executePrisonCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (!intContains(prisonCels, pos)) {
+        if (!intContains(PRISON_CELS, pos)) {
             return;
         }
 
@@ -327,7 +221,7 @@ public class SpecialCelsExecuter {
     private static void executeDeathCel(int playerIdx) {
         int pos = positions[playerIdx];
 
-        if (!intContains(deathCels, pos)) {
+        if (!intContains(DEATH_CELS, pos)) {
             return;
         }
 

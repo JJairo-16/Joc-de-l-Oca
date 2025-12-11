@@ -17,6 +17,7 @@ public class Board {
     private static int[] generalSkips;
     private static int[] wellSkips;
     private static String[] reasonOfSkip;
+    private static int[] turnNumbers;
 
     /**
      * Carrega les dades dels jugadors.
@@ -25,14 +26,21 @@ public class Board {
      * @param positionsInput    → Posicions dels jugadors.
      * @param generalSkipsInput → Torns d'skip genèrics dels jugadors.
      * @param wellSkipsInput    → Torns d'skip de pou dels jugadors.
+     * @param firstPlayer       → Torn del primer jugador.
      */
     public static void loadData(String[] playerNamesInput, int[] positionsInput, int[] generalSkipsInput,
-            int[] wellSkipsInput, String[] reasonOfSkipInput) {
+            int[] wellSkipsInput, String[] reasonOfSkipInput, int firstPlayer) {
         playerNames = playerNamesInput;
         positions = positionsInput;
         generalSkips = generalSkipsInput;
         wellSkips = wellSkipsInput;
         reasonOfSkip = reasonOfSkipInput;
+
+        int numberOfPlayers = playerNamesInput.length;
+        turnNumbers = new int[numberOfPlayers];
+        for (int i = 0; i < numberOfPlayers; i++) {
+            turnNumbers[i] = (i + firstPlayer + 2) % numberOfPlayers + 1; // ? Obtindre el nombre de torn
+        }
 
         SpecialCelsExecuter.loadData(positionsInput, generalSkipsInput, wellSkipsInput, reasonOfSkipInput);
     }
@@ -87,6 +95,11 @@ public class Board {
 
             if (moves > 0) {
                 System.out.println();
+
+                if (updateInEnd) {
+                    System.out.printf("Casella en la que està %s: %d%n%n", Prettier.getPlayerColor(playerIdx),
+                            positions[playerIdx]);
+                }
             }
         } while (moves > 0);
 
@@ -94,7 +107,7 @@ public class Board {
     }
 
     private static void showPlayerInfo(int idx, String name) {
-        String i = Prettier.getPlayerFormat(idx, "" + (idx + 1) + ".");
+        String i = Prettier.getPlayerFormat(idx, "" + turnNumbers[idx] + ".");
         System.out.printf("%s Torn de %s:%n%n", i, name);
     }
 
@@ -114,12 +127,16 @@ public class Board {
         // * Tir impulsat inicial.
         if (turns < numberOfPlayer && sum == 9) {
             if (n1 == 3 || n1 == 6) {
+                System.out.println();
                 Prettier.mecaWrite(INITIAL_JUMP_MSG);
+                System.out.println();
                 return 26;
             }
 
             if (n1 == 4 || n1 == 5) {
+                System.out.println();
                 Prettier.mecaWrite(INITIAL_JUMP_MSG);
+                System.out.println();
                 return 53;
             }
         }
