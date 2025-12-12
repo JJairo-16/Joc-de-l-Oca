@@ -56,23 +56,23 @@ public class DiceAndMovements {
     // #endregion
 
     // #region Primer torn
-    public static int getFirstPlayer(int numberOfPlayers) {
+    public static int getFirstPlayer(int numberOfPlayers, boolean useBot) {
         int[] players = new int[numberOfPlayers];
         for (int i = 0; i < numberOfPlayers; i++) {
             players[i] = i;
         }
 
-        return getFirstPlayer(players);
+        return getFirstPlayer(players, useBot);
     }
 
-    private static int getFirstPlayer(int[] players) {
+    private static int getFirstPlayer(int[] players, boolean useBot) {
         int[] rolls = new int[players.length];
 
         for (int i = 0; i < players.length; i++) {
             String temp = Prettier.getPlayerFormat(i, "-");
             System.out.printf("%s %s %s%n", temp, Prettier.getPlayerColor(i), temp);
 
-            DiceAndMovements.pressToRoll();
+            press((useBot && i % 2 == 1));
             int number = DiceAndMovements.rollWithoutDebug();
             
             rolls[i] = number;
@@ -95,7 +95,15 @@ public class DiceAndMovements {
 
         System.out.printf("Empat de %d, tornarán a jugar els jugadors que haguin empatat.%n", max);
 
-        return getFirstPlayer(newPlayers);
+        return getFirstPlayer(newPlayers, useBot);
+    }
+
+    private static void press(boolean useBot) {
+        if (useBot) {
+            Bot.roll();
+        } else {
+            DiceAndMovements.pressToRoll();
+        }
     }
 
     // #endregion

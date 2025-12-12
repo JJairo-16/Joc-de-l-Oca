@@ -141,11 +141,12 @@ L’objectiu és oferir una experiència senzilla, intuïtiva i fidel al joc ori
 
 ## Versions del projecte
 
-| Versió                                                              | Entrega                                      | Anotació                                                                      |
-| ------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
-| [v1.0](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.0) | <span style="color: gray;">----------</span> | Funcionalitat de la lògica principal del joc i de 3 de les cel·les especials. |
-| [v1.1](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.1) | <span style="color: gray;">----------</span> | Funcionalitat de la lògica principal del joc i les cel·les especials.         |
-| [v1.2](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.2) | Parcial 01                                   | Implementar ordre dels torns per qui treu el nombre més gran.                 |
+| Versió                                                              | Entrega    | Anotació                                                                      |
+| ------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------- |
+| [v1.0](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.0) |            | Funcionalitat de la lògica principal del joc i de 3 de les cel·les especials. |
+| [v1.1](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.1) |            | Funcionalitat de la lògica principal del joc i les cel·les especials.         |
+|                                                                     |            | Implementar ordre dels torns per qui treu el nombre més gran.                 |
+| [v1.2](https://github.com/JJairo-16/Joc-de-l-Oca/releases/tag/v1.2) | Parcial 01 | Implementació de l'opció de jugar contra la màquina.                          |
 
 ---
 

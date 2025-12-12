@@ -43,18 +43,18 @@ public class Prettier {
     }
 
     public static String getPlayerFormat(int i, String input) {
-        return String.format(playersColors[i], input);
+        return String.format(playersColors[i % playersColors.length], input);
     }
 
     public static String getPlayerColor(int i) {
         String name = playerNames[i];
-        return String.format(playersColors[i], name);
+        return String.format(playersColors[i % playersColors.length], name);
     }
 
     // #endregion
 
     public static void mecaWrite(String input, int timeSleep) {
-        if (input == null) {
+        if (input == null || input.isEmpty()) {
             return;
         }
 
@@ -78,15 +78,12 @@ public class Prettier {
                 i += 2;
 
                 // * Llegir fins el final de l'ANSI
-                while (i < input.length()) {
-                    char c = input.charAt(i);
+                char c;
+                do {
+                    c = input.charAt(i);
                     ansi.append(c);
-                    if (Character.isLetter(c)) {
-                        i++;
-                        break;
-                    }
                     i++;
-                }
+                } while (i < input.length() && !Character.isLetter(c));
 
                 // * Escriure el codi ANSI sense retard
                 System.out.print(ansi.toString());

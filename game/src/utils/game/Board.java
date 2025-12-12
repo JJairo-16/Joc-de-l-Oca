@@ -51,7 +51,7 @@ public class Board {
      * @param playerIdx → Índex del jugador.
      * @param turns     → Torn actual.
      */
-    public static boolean play(int playerIdx, int turns) {
+    public static boolean play(int playerIdx, int turns, boolean playBot) {
         boolean updateInEnd = true;
         showPlayerInfo(playerIdx, Prettier.getPlayerColor(playerIdx));
 
@@ -79,9 +79,10 @@ public class Board {
 
         // * Jugar torn
         int moves = 1;
+        boolean wins = false;
 
         do {
-            DiceAndMovements.pressToRoll();
+            press(playBot);
             int cel = positions[playerIdx];
 
             positions[playerIdx] = updatePosition(cel, turns, playerNames.length);
@@ -89,8 +90,9 @@ public class Board {
             moves += SpecialCelsExecuter.getExtraMoves(playerIdx);
             moves--;
 
-            if (positions[playerIdx] == VICTORY_CELL) {
-                break;
+            wins = positions[playerIdx] == VICTORY_CELL;
+            if (wins) {
+                continue;
             }
 
             if (moves > 0) {
@@ -101,9 +103,19 @@ public class Board {
                             positions[playerIdx]);
                 }
             }
-        } while (moves > 0);
+        } while (moves > 0 && !wins);
 
         return updateInEnd;
+    }
+
+    /**
+     * Juga el torn del jugador per l'índex.
+     * 
+     * @param playerIdx → Índex del jugador.
+     * @param turns     → Torn actual.
+     */
+    public static boolean play(int playerIdx, int turns) {
+        return play(playerIdx, turns, false);
     }
 
     private static void showPlayerInfo(int idx, String name) {
@@ -156,5 +168,14 @@ public class Board {
         }
 
         return input;
+    }
+
+    /** Realitza la pausa per tirar els daus. */
+    private static void press(boolean playBot) {
+        if (playBot) {
+            Bot.roll();
+        } else {
+            DiceAndMovements.pressToRoll();
+        }
     }
 }

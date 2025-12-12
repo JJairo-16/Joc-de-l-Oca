@@ -1,8 +1,10 @@
 import utils.Getter;
-import utils.ui.Cleaner;
+import static utils.ui.Cleaner.clear;
 import utils.ui.Prettier;
 
 import utils.game.Board;
+import utils.game.Bot;
+
 import static utils.game.DiceAndMovements.getFirstPlayer;
 
 public class App {
@@ -20,11 +22,13 @@ public class App {
     private int[] wellSkips;
     private String[] reasonOfSkip;
 
+    private boolean useBot = false;
+
     // #endregion
 
     // #region Regles
     // * Quantitat de jugadors
-    private static final int MIN_PLAYERS_NUMBER = 2;
+    private static final int MIN_PLAYERS_NUMBER = 1;
     private static final int MAX_PLAYERS_NUMBER = 4;
 
     // * Nom dels jugadors
@@ -37,41 +41,47 @@ public class App {
     // #endregion
 
     public void run() {
-        Cleaner.clear();
+        clear();
         Prettier.printTitle("JOC DE L'OCA");
         numberOfPlayers = Getter.getNumberOfPlayers(MIN_PLAYERS_NUMBER, MAX_PLAYERS_NUMBER);
+
+        if (numberOfPlayers < 2) {
+            useBot = true;
+            numberOfPlayers++;
+        }
+
         play();
     }
 
     /** Configura i inicia una partida. */
     public void play() {
-        Cleaner.clear();
+        clear();
 
         // * Crear arrays
+        // Jugadors
         playerNames = new String[numberOfPlayers];
         positions = new int[numberOfPlayers];
 
+        // Skips
         generalSkips = new int[numberOfPlayers];
         wellSkips = new int[numberOfPlayers];
         reasonOfSkip = new String[numberOfPlayers];
 
         // * Obtenir nom dels jugadors
         Prettier.printTitle("JUGADORS");
-        for (int i = 0; i < numberOfPlayers; i++) {
-            playerNames[i] = Getter.getPlayerName(MIN_PLAYER_NAME_LEN, MAX_PLAYER_NAME_LEN, i + 1, playerNames);
-        }
+        getNames();
         Prettier.loadPlayers(playerNames);
 
         // * Obtenir ordre
-        Cleaner.clear();
+        clear();
         Prettier.printTitle("SELECCIÓ D'ORDRE");
-        int firstPlayer = getFirstPlayer(numberOfPlayers);
+        int firstPlayer = getFirstPlayer(numberOfPlayers, useBot);
 
         System.out.printf("Comença %s.%n", Prettier.getPlayerColor(firstPlayer));
         Getter.pause();
 
         // * Iniciar joc
-        Cleaner.clear();
+        clear();
         gameLoop(firstPlayer);
     }
 
@@ -86,8 +96,13 @@ public class App {
 
         // ! Cicle del joc
         int playerTurn = howStartIdx;
+        
+        int botCache = playerTurn;
+        boolean playBot;
         do {
-            boolean updateInEnd = Board.play(playerTurn, turns); // ? Jugar torn
+            playBot = (useBot && botCache % 2 == 1);
+
+            boolean updateInEnd = Board.play(playerTurn, turns, playBot); // ? Jugar torn
             turns++;
 
             // * Finalitzar en cas de guanyador
@@ -104,12 +119,26 @@ public class App {
             }
 
             playerTurn = (playerTurn + 1) % numberOfPlayers; // ? Passa torn dins el cicle
+            botCache = (botCache + 1) % 2; // ? Actualitzar la cache del bot
 
             Getter.pause();
-            Cleaner.clear();
+            clear();
         } while (!winner);
 
-        Cleaner.clear();
+        clear();
         System.out.printf("HA GUANYAT %s!!", howWins);
+    }
+
+    /** Obtenir el noms (jugadors i bot). */
+    private void getNames() {
+        if (useBot) {
+            playerNames[0] = Getter.getPlayerName(MIN_PLAYER_NAME_LEN, MAX_PLAYER_NAME_LEN, 1, playerNames);
+            playerNames[1] = Bot.getName();
+            return;
+        }
+
+        for (int i = 0; i < numberOfPlayers; i++) {
+            playerNames[i] = Getter.getPlayerName(MIN_PLAYER_NAME_LEN, MAX_PLAYER_NAME_LEN, i + 1, playerNames);
+        }
     }
 }

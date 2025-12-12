@@ -46,7 +46,7 @@ public class SpecialCelsProperties {
     public static final int MAZE_RETURN_CEL = 39;
 
     public static final String MAZE_NAME = BOLD + ORANGE + "Laberint" + RESET;
-    public static final String MAZE_MSG = "%s s'ha perdut i ha acabat en la cel·la" + MAZE_RETURN_CEL + ".%n";
+    public static final String MAZE_MSG = "%s s'ha perdut i ha acabat en la cel·la " + MAZE_RETURN_CEL + ".%n";
 
     // * Presó
     protected static final int[] PRISON_CELS = new int[] { 52 };
